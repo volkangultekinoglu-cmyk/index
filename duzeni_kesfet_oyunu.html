@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Düzeni Keşfet — Allah İnancı Oyunu</title>
+<style>
+  :root {
+    --mor: #5B2D8E;
+    --mor2: #7C3DB5;
+    --mor3: #A86DD4;
+    --mor4: #E8D5F5;
+    --mor5: #F5EEFF;
+    --sari: #F5C518;
+    --sari2: #FFD84D;
+    --sari3: #FFF0A0;
+    --sari4: #FFFAE0;
+    --yesil: #2E7D32;
+    --yesil2: #E8F5E9;
+    --kirmizi: #C62828;
+    --kirmizi2: #FFEBEE;
+    --beyaz: #FFFFFF;
+    --gri: #6B6B8A;
+    --gri2: #F0EEF8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #2D1457 0%, #5B2D8E 40%, #7C3DB5 70%, #3A1A6B 100%);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--sari);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-sol { display: flex; align-items: center; gap: 14px; }
+  .logo-daire {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--sari);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .header h1 { color: var(--beyaz); font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .header h1 span { color: var(--sari); }
+  .header-alt { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 2px; }
+  .header-sag { display: flex; gap: 10px; align-items: center; }
+  .stat-kutu {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 8px 16px;
+    color: var(--beyaz);
+    text-align: center;
+    min-width: 80px;
+  }
+  .stat-kutu .deger { font-size: 22px; font-weight: 700; color: var(--sari); }
+  .stat-kutu .etiket { font-size: 11px; color: rgba(255,255,255,0.7); }
+
+  /* ANA İÇERİK */
+  .ana { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
+
+  /* İLERLEME ÇUBUĞU */
+  .ilerleme-bolum { margin-bottom: 24px; }
+  .ilerleme-ustbilgi { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .ilerleme-ustbilgi span { color: rgba(255,255,255,0.8); font-size: 13px; }
+  .ilerleme-bar-dis {
+    height: 10px; background: rgba(255,255,255,0.15);
+    border-radius: 5px; overflow: hidden;
+  }
+  .ilerleme-bar-ic {
+    height: 100%; background: linear-gradient(90deg, var(--sari), #FF9900);
+    border-radius: 5px;
+    transition: width 0.5s ease;
+  }
+  .ilerleme-noktalar { display: flex; gap: 8px; margin-top: 10px; }
+  .ilerleme-nokta {
+    flex: 1; height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.15);
+    transition: background 0.4s;
+  }
+  .ilerleme-nokta.tamam { background: var(--sari); }
+  .ilerleme-nokta.aktif { background: rgba(245,197,24,0.5); }
+
+  /* DÖNGÜ KARTI */
+  .dongu-kart {
+    background: rgba(255,255,255,0.97);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+    margin-bottom: 20px;
+  }
+  .dongu-kart-ust {
+    background: linear-gradient(135deg, var(--mor) 0%, var(--mor2) 100%);
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 3px solid var(--sari);
+  }
+  .dongu-ikon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--sari);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+  .dongu-kart-ust h2 { color: var(--beyaz); font-size: 20px; font-weight: 700; }
+  .dongu-kart-ust p { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 3px; }
+  .dongu-kart-tur-rozet {
+    margin-left: auto;
+    background: var(--sari);
+    color: var(--mor);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  /* GÖRSEL ALAN */
+  .gorsel-alan {
+    padding: 20px 24px 0;
+  }
+  .gorsel-alan-baslik {
+    font-size: 12px; font-weight: 600; color: var(--gri);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .canva-gorsel-grid {
+    display: flex; gap: 10px; overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .canva-gorsel-cerceve {
+    flex-shrink: 0;
+    width: 120px; height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--mor4);
+    background: var(--mor5);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .canva-gorsel-cerceve img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .canva-gorsel-cerceve .gorsel-etiket {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(91,45,142,0.85);
+    color: white; font-size: 10px; font-weight: 600;
+    padding: 4px 6px; text-align: center;
+  }
+  .gorsel-sahne {
+    background: linear-gradient(135deg, var(--mor5) 0%, var(--sari4) 100%);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    min-height: 90px;
+    border: 2px dashed var(--mor3);
+    margin-bottom: 0;
+  }
+  .sahne-adim {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .sahne-ikon-kutu {
+    width: 60px; height: 60px;
+    border-radius: 12px;
+    background: white;
+    border: 2px solid var(--mor3);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px;
+    font-size: 22px;
+  }
+  .sahne-ikon-kutu .sahne-no {
+    font-size: 9px; color: var(--mor); font-weight: 700;
+  }
+  .sahne-ok { font-size: 18px; color: var(--mor3); margin: 0 2px; }
+
+  /* OYUN ALANLARI */
+  .oyun-alanlari { padding: 0 24px 24px; }
+  .alan-baslik {
+    font-size: 12px; font-weight: 700; color: var(--gri);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin: 18px 0 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .alan-baslik-renk { color: var(--mor2); }
+
+  /* KART HAVUZU */
+  .kart-havuzu {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    min-height: 52px;
+    background: var(--gri2);
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  /* SİRALAMA ALANI */
+  .siralama-alani {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    min-height: 60px;
+    background: linear-gradient(135deg, var(--mor5), var(--sari4));
+    border: 2px dashed var(--mor3);
+    border-radius: 12px;
+    padding: 10px;
+    align-items: center;
+  }
+  .siralama-bos-mesaj {
+    color: var(--mor3); font-size: 13px; font-style: italic;
+    width: 100%; text-align: center;
+  }
+
+  /* OYUN KARTLARI */
+  .oyun-kart {
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid var(--mor3);
+    background: white;
+    color: var(--mor);
+    transition: all 0.18s;
+    user-select: none;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .oyun-kart:hover { background: var(--mor4); border-color: var(--mor2); transform: translateY(-1px); }
+  .oyun-kart.secili { background: var(--mor); color: white; border-color: var(--mor); }
+  .oyun-kart.dogru { background: var(--yesil2); border-color: var(--yesil); color: var(--yesil); cursor: default; }
+  .oyun-kart.yanlis { background: var(--kirmizi2); border-color: var(--kirmizi); color: var(--kirmizi); }
+  .siralama-alani .oyun-kart:hover { background: var(--kirmizi2); border-color: var(--kirmizi); color: var(--kirmizi); }
+  .siralama-alani .oyun-kart.dogru:hover { background: var(--yesil2); border-color: var(--yesil); color: var(--yesil); }
+
+  /* BUTONLAR */
+  .btn-satiri { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-kontrol { background: var(--mor); color: white; border-color: var(--mor2); }
+  .btn-kontrol:hover { background: var(--mor2); }
+  .btn-temizle { background: white; color: var(--mor); border-color: var(--mor3); }
+  .btn-temizle:hover { background: var(--mor5); }
+  .btn-ipucu { background: var(--sari); color: var(--mor); border-color: #D4A000; }
+  .btn-ipucu:hover { background: var(--sari2); }
+
+  /* SONUÇ KUTUSU */
+  .sonuc-kutu {
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    border: 2px solid;
+    animation: fadeIn 0.3s ease;
+  }
+  .sonuc-kutu.dogru { background: var(--yesil2); border-color: var(--yesil); color: var(--yesil); }
+  .sonuc-kutu.yanlis { background: var(--kirmizi2); border-color: var(--kirmizi); color: var(--kirmizi); }
+  .sonuc-kutu.bilgi { background: var(--sari4); border-color: var(--sari); color: #7A5800; }
+  .sonuc-kutu .sonuc-baslik { font-size: 15px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+  .sonuc-kutu p { font-size: 13px; line-height: 1.6; }
+
+  /* BİTİŞ EKRANI */
+  .bitis-ekrani {
+    background: rgba(255,255,255,0.97);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+    display: none;
+  }
+  .bitis-trofeo { font-size: 72px; margin-bottom: 16px; }
+  .bitis-ekrani h2 { font-size: 26px; font-weight: 800; color: var(--mor); margin-bottom: 8px; }
+  .bitis-puan-buyuk {
+    font-size: 56px; font-weight: 900;
+    background: linear-gradient(135deg, var(--mor), var(--sari));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 16px 0;
+  }
+  .bitis-mesaj { font-size: 15px; color: var(--gri); line-height: 1.7; max-width: 480px; margin: 0 auto 24px; }
+  .bitis-dusunen {
+    background: linear-gradient(135deg, var(--mor5), var(--sari4));
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 0 auto 24px;
+    max-width: 500px;
+    border: 2px solid var(--mor4);
+  }
+  .bitis-dusunen p { font-size: 14px; color: var(--mor); line-height: 1.7; font-style: italic; }
+  .bitis-dusunen strong { color: var(--mor2); }
+  .bitis-btn-grup { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-yeniden { background: var(--mor); color: white; border-color: var(--mor2); }
+  .btn-yeniden:hover { background: var(--mor2); }
+  .btn-sari { background: var(--sari); color: var(--mor); border-color: #D4A000; }
+  .btn-sari:hover { background: var(--sari2); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+  }
+
+  /* ANİMASYONLAR */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes puls { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  .puls { animation: puls 0.5s ease; }
+
+  /* ROZET */
+  .basari-rozet {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sari3); color: #7A5800;
+    border: 1.5px solid var(--sari);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px; font-weight: 700;
+    margin-top: 8px;
+  }
+
+  /* İPUCU MODALİ */
+  .ipucu-modal {
+    display: none;
+    background: white;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 14px;
+    border: 2px solid var(--sari);
+    animation: fadeIn 0.25s ease;
+  }
+  .ipucu-modal.goster { display: block; }
+  .ipucu-modal p { font-size: 13px; color: var(--mor); line-height: 1.7; }
+  .ipucu-modal strong { color: var(--sari2); background: var(--mor); padding: 1px 6px; border-radius: 4px; }
+
+  /* RESPONSİF */
+  @media (max-width: 600px) {
+    .header { padding: 14px 16px; }
+    .ana { padding: 16px 12px; }
+    .oyun-alanlari, .gorsel-alan { padding-left: 16px; padding-right: 16px; }
+    .dongu-kart-ust { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-sol">
+    <div class="logo-daire">✨</div>
+    <div>
+      <h1>Düzeni <span>Keşfet</span></h1>
+      <div class="header-alt">5. Sınıf · Allah İnancı · Evrendeki Mükemmel Düzen</div>
+    </div>
+  </div>
+  <div class="header-sag">
+    <div class="stat-kutu">
+      <div class="deger" id="puan-goster">0</div>
+      <div class="etiket">Puan</div>
+    </div>
+    <div class="stat-kutu">
+      <div class="deger" id="tur-goster">1/6</div>
+      <div class="etiket">Tur</div>
+    </div>
+  </div>
+</div>
+
+<!-- ANA İÇERİK -->
+<div class="ana">
+
+  <!-- İLERLEME -->
+  <div class="ilerleme-bolum">
+    <div class="ilerleme-ustbilgi">
+      <span>İlerleme</span>
+      <span id="yuzde-goster">%0 tamamlandı</span>
+    </div>
+    <div class="ilerleme-bar-dis">
+      <div class="ilerleme-bar-ic" id="ilerleme-bar" style="width:0%"></div>
+    </div>
+    <div class="ilerleme-noktalar" id="ilerleme-noktalar"></div>
+  </div>
+
+  <!-- OYUN EKRANI -->
+  <div id="oyun-ekrani">
+    <div class="dongu-kart">
+      <!-- ÜST BAR -->
+      <div class="dongu-kart-ust">
+        <div class="dongu-ikon" id="dongu-ikon">🌱</div>
+        <div>
+          <h2 id="dongu-baslik">Tohum Döngüsü</h2>
+          <p id="dongu-aciklama">Kartları doğru sıraya diz ve doğadaki düzeni keşfet!</p>
+        </div>
+        <div class="dongu-kart-tur-rozet" id="tur-rozet">Tur 1</div>
+      </div>
+
+      <!-- GÖRSEL ALAN -->
+      <div class="gorsel-alan">
+        <div class="gorsel-alan-baslik">🎨 Döngü Görseli</div>
+        <div class="gorsel-sahne" id="gorsel-sahne">
+          <!-- JS ile doldurulur -->
+        </div>
+      </div>
+
+      <!-- OYUN ALANLARI -->
+      <div class="oyun-alanlari">
+        <div class="alan-baslik">
+          <span class="alan-baslik-renk">📦</span> Karışık Kartlar
+          <span style="margin-left:auto;font-weight:400;text-transform:none;font-size:11px;color:#999">Bir karta tıkla → sıralama alanına ekle</span>
+        </div>
+        <div class="kart-havuzu" id="havuz"></div>
+
+        <div class="alan-baslik">
+          <span class="alan-baslik-renk">🎯</span> Sıralamanı Buraya Diz
+          <span style="margin-left:auto;font-weight:400;text-transform:none;font-size:11px;color:#999">Sıralamayı değiştirmek için karta tekrar tıkla</span>
+        </div>
+        <div class="siralama-alani" id="siralama">
+          <span class="siralama-bos-mesaj" id="siralama-bos">Yukarıdan kart seç ve buraya ekle...</span>
+        </div>
+
+        <div id="ipucu-modal" class="ipucu-modal"></div>
+        <div id="sonuc-alan"></div>
+
+        <div class="btn-satiri">
+          <button class="btn btn-kontrol" onclick="kontrol()">✓ Kontrol Et</button>
+          <button class="btn btn-temizle" onclick="temizle()">↺ Yeniden Diz</button>
+          <button class="btn btn-ipucu" onclick="ipucuGoster()">💡 İpucu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BİTİŞ EKRANI -->
+  <div class="bitis-ekrani" id="bitis-ekrani">
+    <div class="bitis-trofeo" id="bitis-trofeo">🏆</div>
+    <h2 id="bitis-baslik">Tebrikler!</h2>
+    <div class="bitis-puan-buyuk" id="bitis-puan"></div>
+    <p class="bitis-mesaj" id="bitis-mesaj"></p>
+    <div class="bitis-dusunen">
+      <p>🌙 <strong>Düşün:</strong> Tohum döngüsü, kelebek döngüsü, su döngüsü, gün döngüsü, mevsimler, ay evreleri... Tüm bu mükemmel düzeni kim yarattı? Bu kadar hassas bir düzen, bir yaratıcının varlığına işaret etmiyor mu?</p>
+    </div>
+    <div class="bitis-btn-grup">
+      <button class="btn btn-yeniden" onclick="yenidenBasla()">↺ Tekrar Oyna</button>
+      <button class="btn btn-sari" onclick="window.print()">🖨️ Yazdır</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">Din Kültürü ve Ahlak Bilgisi · 5. Sınıf · 1. Ünite: Allah İnancı · Evrendeki Mükemmel Düzen</div>
+
+<script>
+const donguler = [
+  {
+    ad: "Tohum Döngüsü",
+    ikon: "🌱",
+    aciklama: "Bir tohumun meyveye dönüşme yolculuğu",
+    kartlar: ["Tohum", "Filiz", "Fidan", "Çiçek", "Meyve"],
+    ikonlar: ["🌰","🌱","🌿","🌸","🍎"],
+    ipucu: "Önce toprakta ufak bir şey çıkar, sonra büyür, çiçek açar ve meyve verir.",
+    gorsel: "https://design.canva.ai/r07zLYeJGZsMlYf"
+  },
+  {
+    ad: "Kelebek Döngüsü",
+    ikon: "🦋",
+    aciklama: "Yumurtadan kelebeğe harika bir dönüşüm",
+    kartlar: ["Yumurta", "Tırtıl", "Krizalit", "Kelebek"],
+    ikonlar: ["🥚","🐛","🫘","🦋"],
+    ipucu: "Kelebek önce küçük bir yumurtadan çıkar, tırtıl olur, krizalit evresine girer ve sonra uçar.",
+    gorsel: "https://design.canva.ai/FfE-N3oIjXVAPUh"
+  },
+  {
+    ad: "Su Döngüsü",
+    ikon: "💧",
+    aciklama: "Suyun doğadaki sonsuz yolculuğu",
+    kartlar: ["Buharlaşma", "Bulut", "Yağmur", "Irmak", "Deniz"],
+    ikonlar: ["♨️","☁️","🌧️","🏞️","🌊"],
+    ipucu: "Su ısınır ve yukarı çıkar, bulut olur, yağmur yağar, ırmaklar oluşur ve denize kavuşur.",
+    gorsel: "https://design.canva.ai/Pf-LDu7tdimWCyl"
+  },
+  {
+    ad: "Gün Döngüsü",
+    ikon: "🌅",
+    aciklama: "Geceden geceye güneşin yolculuğu",
+    kartlar: ["Gece", "Tan yeri ağarması", "Öğle", "Akşam", "Tekrar gece"],
+    ikonlar: ["🌙","🌄","☀️","🌇","🌙"],
+    ipucu: "Gece karanlıktır, sonra ufuk kızarır, güneş tam tepede olur, batıya kayar ve gece tekrar gelir.",
+    gorsel: null
+  },
+  {
+    ad: "Mevsim Döngüsü",
+    ikon: "🍂",
+    aciklama: "Dört mevsimin sonsuz dansı",
+    kartlar: ["İlkbahar", "Yaz", "Sonbahar", "Kış"],
+    ikonlar: ["🌸","🌞","🍂","❄️"],
+    ipucu: "Çiçekler açar, sıcaklar gelir, yapraklar dökülür ve kar yağar, sonra yeniden çiçekler...",
+    gorsel: null
+  },
+  {
+    ad: "Ay Döngüsü",
+    ikon: "🌙",
+    aciklama: "Ay'ın gökyüzündeki evreleri",
+    kartlar: ["Yeni ay", "Hilal", "Yarım ay", "Dolunay", "Kaybolma"],
+    ikonlar: ["🌑","🌙","🌓","🌕","🌘"],
+    ipucu: "Ay önce görünmez, sonra ince bir hilal çıkar, yarısı görünür, tam dolar ve yeniden küçülür.",
+    gorsel: null
+  }
+];
+
+let turIndex = 0, puan = 0, dogru = false;
+
+function karistir(dizi) {
+  const k = [...dizi];
+  for (let i = k.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [k[i], k[j]] = [k[j], k[i]];
+  }
+  return k;
+}
+
+function ilerlemeGuncelle() {
+  const np = document.getElementById('ilerleme-noktalar');
+  np.innerHTML = '';
+  donguler.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'ilerleme-nokta' + (i < turIndex ? ' tamam' : i === turIndex ? ' aktif' : '');
+    np.appendChild(d);
+  });
+  const yuzde = Math.round((turIndex / donguler.length) * 100);
+  document.getElementById('ilerleme-bar').style.width = yuzde + '%';
+  document.getElementById('yuzde-goster').textContent = '%' + yuzde + ' tamamlandı';
+}
+
+function gorselSahneOlustur(dongu) {
+  const sahne = document.getElementById('gorsel-sahne');
+  
+  if (dongu.gorsel) {
+    sahne.innerHTML = `
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%;">
+        <img src="${dongu.gorsel}" alt="${dongu.ad} görseli" 
+          style="height:120px;border-radius:12px;box-shadow:0 4px 16px rgba(91,45,142,0.2);object-fit:cover;max-width:120px;"
+          onerror="this.parentElement.innerHTML=fallbackSahne(${donguler.indexOf(dongu)})"
+        >
+        <div style="flex:1;min-width:200px;">
+          ${dongu.kartlar.map((k, i) => `
+            <div style="display:flex;align-items:center;gap:6px;margin:3px 0;">
+              <span style="font-size:18px">${dongu.ikonlar[i]}</span>
+              <span style="font-size:13px;color:#5B2D8E;font-weight:600">${i+1}. ${k}</span>
+              ${i < dongu.kartlar.length - 1 ? '<span style="color:#A86DD4;font-size:11px">↓</span>' : '<span style="color:#F5C518;font-size:14px">✓</span>'}
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+  } else {
+    sahne.innerHTML = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">` +
+      dongu.kartlar.map((k, i) => `
+        <div class="sahne-adim">
+          <div class="sahne-ikon-kutu">
+            <span>${dongu.ikonlar[i]}</span>
+            <span class="sahne-no">${k.length > 8 ? k.substring(0,6)+'…' : k}</span>
+          </div>
+          ${i < dongu.kartlar.length - 1 ? '<span class="sahne-ok">→</span>' : ''}
+        </div>`).join('') + `</div>`;
+  }
+}
+
+function turYukle() {
+  dogru = false;
+  const d = donguler[turIndex];
+  document.getElementById('tur-goster').textContent = (turIndex + 1) + '/' + donguler.length;
+  document.getElementById('tur-rozet').textContent = 'Tur ' + (turIndex + 1);
+  document.getElementById('dongu-baslik').textContent = d.ad;
+  document.getElementById('dongu-aciklama').textContent = d.aciklama;
+  document.getElementById('dongu-ikon').textContent = d.ikon;
+  document.getElementById('sonuc-alan').innerHTML = '';
+  document.getElementById('ipucu-modal').classList.remove('goster');
+  ilerlemeGuncelle();
+  gorselSahneOlustur(d);
+
+  const karisik = karistir(d.kartlar.map((k, i) => ({ k, i })));
+  const havuz = document.getElementById('havuz');
+  havuz.innerHTML = '';
+  karisik.forEach(({ k, i }) => {
+    const btn = document.createElement('button');
+    btn.className = 'oyun-kart';
+    btn.innerHTML = d.ikonlar[i] + ' ' + k;
+    btn.dataset.deger = k;
+    btn.dataset.ikon = d.ikonlar[i];
+    btn.onclick = () => havuzaEkle(btn, k, d.ikonlar[i]);
+    havuz.appendChild(btn);
+  });
+  document.getElementById('siralama').innerHTML = '<span class="siralama-bos-mesaj" id="siralama-bos">Yukarıdan kart seç ve buraya ekle...</span>';
+}
+
+function havuzaEkle(btn, deger, ikon) {
+  if (dogru) return;
+  const bos = document.getElementById('siralama-bos');
+  if (bos) bos.remove();
+  btn.style.display = 'none';
+
+  const sir = document.getElementById('siralama');
+  const yeni = document.createElement('button');
+  yeni.className = 'oyun-kart';
+  yeni.innerHTML = ikon + ' ' + deger;
+  yeni.dataset.deger = deger;
+  yeni.onclick = () => {
+    if (dogru) return;
+    sir.removeChild(yeni);
+    btn.style.display = '';
+    if (sir.children.length === 0) {
+      sir.innerHTML = '<span class="siralama-bos-mesaj" id="siralama-bos">Yukarıdan kart seç ve buraya ekle...</span>';
+    }
+    document.getElementById('sonuc-alan').innerHTML = '';
+  };
+  sir.appendChild(yeni);
+  document.getElementById('sonuc-alan').innerHTML = '';
+}
+
+function kontrol() {
+  if (dogru) return;
+  const sir = document.getElementById('siralama');
+  const sirKartlar = [...sir.querySelectorAll('.oyun-kart')].map(b => b.dataset.deger);
+  const dogruSira = donguler[turIndex].kartlar;
+  const alan = document.getElementById('sonuc-alan');
+
+  if (sirKartlar.length < dogruSira.length) {
+    alan.innerHTML = `<div class="sonuc-kutu bilgi"><div class="sonuc-baslik">⚠️ Eksik kart!</div><p>Tüm <strong>${dogruSira.length}</strong> kartı sıraya diz, sonra kontrol et.</p></div>`;
+    return;
+  }
+
+  const tamDogru = sirKartlar.every((k, i) => k === dogruSira[i]);
+
+  if (tamDogru) {
+    dogru = true;
+    puan += 10;
+    document.getElementById('puan-goster').textContent = puan;
+    document.getElementById('puan-goster').classList.add('puls');
+    setTimeout(() => document.getElementById('puan-goster').classList.remove('puls'), 500);
+
+    sir.querySelectorAll('.oyun-kart').forEach(b => b.classList.add('dogru'));
+    alan.innerHTML = `<div class="sonuc-kutu dogru"><div class="sonuc-baslik">🎉 Harika! Doğru sıraladın!</div><p>Bu mükemmel döngüyü kim yarattı? Bu düzen tesadüf olabilir mi?</p></div>`;
+    setTimeout(() => {
+      turIndex++;
+      if (turIndex >= donguler.length) bitisGoster();
+      else turYukle();
+    }, 2400);
+  } else {
+    sir.querySelectorAll('.oyun-kart').forEach((b, i) => {
+      b.classList.remove('dogru', 'yanlis');
+      b.classList.add(b.dataset.deger === dogruSira[i] ? 'dogru' : 'yanlis');
+    });
+    alan.innerHTML = `<div class="sonuc-kutu yanlis"><div class="sonuc-baslik">❌ Henüz tam değil!</div><p>Kırmızı kartları değiştir. Doğru sıra: <strong>${dogruSira.join(' → ')}</strong></p></div>`;
+  }
+}
+
+function temizle() {
+  if (dogru) return;
+  const sir = document.getElementById('siralama');
+  const havuz = document.getElementById('havuz');
+  [...sir.querySelectorAll('.oyun-kart')].forEach(b => sir.removeChild(b));
+  havuz.querySelectorAll('.oyun-kart').forEach(b => { b.style.display = ''; b.classList.remove('secili', 'dogru', 'yanlis'); });
+  sir.innerHTML = '<span class="siralama-bos-mesaj" id="siralama-bos">Yukarıdan kart seç ve buraya ekle...</span>';
+  document.getElementById('sonuc-alan').innerHTML = '';
+  document.getElementById('ipucu-modal').classList.remove('goster');
+}
+
+function ipucuGoster() {
+  const modal = document.getElementById('ipucu-modal');
+  if (modal.classList.contains('goster')) { modal.classList.remove('goster'); return; }
+  const d = donguler[turIndex];
+  modal.innerHTML = `<p>💡 <strong>İpucu:</strong> ${d.ipucu}</p>`;
+  modal.classList.add('goster');
+}
+
+function bitisGoster() {
+  document.getElementById('oyun-ekrani').style.display = 'none';
+  const bs = document.getElementById('bitis-ekrani');
+  bs.style.display = 'block';
+  document.getElementById('bitis-puan').textContent = puan + ' / 60';
+  const oran = puan / 60;
+  if (oran === 1) {
+    document.getElementById('bitis-trofeo').textContent = '🏆';
+    document.getElementById('bitis-baslik').textContent = 'Mükemmel! Tam Puan!';
+    document.getElementById('bitis-mesaj').textContent = 'Tüm 6 döngüyü eksiksiz sıraladın! Evrendeki bu mükemmel düzen Allah\'ın ilim, irade ve kudretinin bir yansımasıdır.';
+  } else if (oran >= 0.6) {
+    document.getElementById('bitis-trofeo').textContent = '⭐';
+    document.getElementById('bitis-baslik').textContent = 'Çok İyi!';
+    document.getElementById('bitis-mesaj').textContent = 'Evrendeki düzeni büyük ölçüde keşfettin! Biraz daha pratik yaparak mükemmele ulaşabilirsin.';
+  } else {
+    document.getElementById('bitis-trofeo').textContent = '💪';
+    document.getElementById('bitis-baslik').textContent = 'İyi Deneme!';
+    document.getElementById('bitis-mesaj').textContent = 'Her döngü özel bir düzen içinde işliyor. Tekrar oyna ve bu mükemmel düzeni daha iyi tanı!';
+  }
+  ilerlemeGuncelle();
+  document.getElementById('ilerleme-bar').style.width = '100%';
+  document.getElementById('yuzde-goster').textContent = '%100 tamamlandı';
+}
+
+function yenidenBasla() {
+  turIndex = 0; puan = 0;
+  document.getElementById('puan-goster').textContent = '0';
+  document.getElementById('bitis-ekrani').style.display = 'none';
+  document.getElementById('oyun-ekrani').style.display = 'block';
+  turYukle();
+}
+
+turYukle();
+</script>
+</body>
+</html>
